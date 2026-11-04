@@ -9,7 +9,7 @@ LJT Creator is a React and TypeScript web app that generates short Japanese stor
 ## Features
 
 - **Personal vocabulary:** due reviews, current level, a selected level, or vocabulary with the most recorded WaniKani errors.
-- **Focused stories:** up to 40 candidate words; the model chooses up to 10 suitable target words. Smaller vocabulary pools work too.
+- **Personalized stories:** short Japanese reading practice based on your learning vocabulary.
 - **Difficulty and themes:** JLPT-inspired N5–N1 settings, plus daily life, food, travel, friendship, nature, or a surprise theme.
 - **Reading comprehension:** three Japanese questions with three choices, mascot reactions, saved answers, and supporting passages revealed after correct answers.
 - **Read aloud:** Japanese browser speech synthesis with pause, resume, stop, and 1×, 0.75×, 0.5×, and 0.25× speed.
@@ -33,22 +33,6 @@ Open the local URL printed by Vite. No `.env` file or developer-owned AI API key
 4. Choose a vocabulary source, level, and theme, then generate a story.
 
 AI usage is charged to the user's Puter account according to its allowance and model pricing. “No developer API key” does not mean unlimited free generation. The configured model is currently `claude-sonnet-5`; account availability may vary.
-
-## How generation works
-
-```text
-WaniKani API → available vocabulary → up to 40 candidates
-                                         ↓
-                        selected theme + level + allowed kanji
-                                         ↓
-                              one Puter AI request
-                                         ↓
-                          Japanese story + 3 questions
-                                         ↓
-                           reader + local story library
-```
-
-Allowed story kanji combine the JLPT-inspired study list, unlocked WaniKani kanji, and selected target vocabulary. These are generation instructions, not a guarantee of strict compliance. The first readable response is displayed; there are **no automatic correction requests**. Quiz structure is validated locally, and malformed quizzes may be omitted.
 
 ## Development
 
