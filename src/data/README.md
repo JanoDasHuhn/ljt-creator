@@ -1,0 +1,1 @@
+JLPT character sets derived from `jlpt_new` in https://github.com/davidluzgouveia/kanji-data (downloaded 2026-10-29). Only level mappings retained; sets include easier levels. Upstream JLPT source: Jonathan Waller / Tanos. These are unofficial study mappings, not official JLPT specifications. See LICENSE-kanji-data.txt. No WaniKani personal data is included.
