@@ -1,9 +1,11 @@
+export const NEW_QUIZ_QUESTION_COUNT = 5
+export function emptyAnswers(count: number): (number | null)[] { return Array.from({ length: count }, () => null) }
 export type Question = { question: string; options: string[]; correctIndex: number; evidence: string }
 export function parseQuestions(value: unknown, paragraphs: string[]): Question[] | undefined {
-  if (!Array.isArray(value) || value.length !== 3) return undefined
+  if (!Array.isArray(value) || ![3, NEW_QUIZ_QUESTION_COUNT].includes(value.length)) return undefined
   const text = paragraphs.join('\n')
   const valid = value.every(q => q && typeof q.question === 'string' && q.question.trim() && q.question.length <= 250 && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q.question) && Array.isArray(q.options) && q.options.length === 3 && q.options.every((o: unknown) => typeof o === 'string' && o.trim() && o.length <= 200) && new Set(q.options).size === 3 && Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 3 && typeof q.evidence === 'string' && q.evidence.trim() && q.evidence.length <= 500 && text.includes(q.evidence))
-  if (!valid || new Set(value.map(q => q.question)).size !== 3) return undefined
+  if (!valid || new Set(value.map(q => q.question)).size !== value.length) return undefined
   return value.map(q => ({ question: q.question, options: [...q.options], correctIndex: q.correctIndex, evidence: q.evidence }))
 }
 export const demoQuestions: Question[] = [

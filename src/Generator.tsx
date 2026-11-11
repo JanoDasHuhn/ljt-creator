@@ -5,7 +5,7 @@ import { useStoryLibrary, SavedQuiz } from './StoryLibrary'
 import StorySpeech from './StorySpeech'
 import { storyPrompt } from './storyPrompt'
 import ReadingQuiz from './ReadingQuiz'
-import { demoQuestions, type Question } from './quiz'
+import { emptyAnswers, demoQuestions, type Question } from './quiz'
 import ReadingLoader from './ReadingLoader'
 import { generateStory } from './storyGeneration'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -101,9 +101,9 @@ export default function Generator({ words, english, knownKanji, controls, demo =
       setProgress(100)
       await new Promise(resolve => setTimeout(resolve, 350))
       if (controller.signal.aborted) return
-      const nextStory = { ...result.draft, id: crypto.randomUUID(), targets: targets.filter(w => result.draft.selectedWords?.includes(w.word)), grammar, warning: result.warning }
+      const nextStory = { ...result.draft, id: crypto.randomUUID(), targets: targets.filter(w => result.draft.selectedWords?.includes(w.word)), grammar, model, warning: result.warning }
       setStory(nextStory)
-      library.save({ ...nextStory, created: new Date().toISOString(), answers: [null, null, null] })
+      library.save({ ...nextStory, created: new Date().toISOString(), answers: emptyAnswers(nextStory.questions?.length ?? 0) })
     } catch (e) { setError(controller.signal.aborted ? 'timeout' : e instanceof Error && ['kanji','missing','format'].includes(e.message) ? 'validation' : 'generation') } finally { pending.current = null; setBusy(false) }
   }
   function highlight(text: string) {
@@ -116,7 +116,7 @@ export default function Generator({ words, english, knownKanji, controls, demo =
     <section className="focused-reader" aria-busy={busy || loadingWords} aria-label={tr('Geschichte','Story')}>
       <div className="reader-bar"><span>LJT CREATOR / {demo ? 'DEMO' : tr('LESEZEIT','READING TIME')}</span><span>{story?.grammar ?? grammar} · 日本語</span></div>
       {(busy || loadingWords || (!demo && !story)) && <ReadingLoader english={english} progress={progress} active={busy || loadingWords} />}
-      {!(busy || loadingWords) && (demo ? <article><h2 lang="ja">山の近くで</h2><StorySpeech english={english} text="山の近くで。今日はいい天気です。友だちと山の近くに行きます。小さい川があります。川の水はとてもきれいです。大きい木の下で、少し休みます。友だちは本を読みます。わたしは水を飲みます。空を見ます。白い雲がゆっくり動きます。静かで、いい一日です。またここに来たいです。" /><div className="story-text" lang="ja"><p>今日はいい天気です。友だちと山の近くに行きます。小さい川があります。川の水はとてもきれいです。大きい木の下で、少し休みます。</p><p>友だちは本を読みます。わたしは水を飲みます。空を見ます。白い雲がゆっくり動きます。静かで、いい一日です。またここに来たいです。</p></div><p className="demo-note">{tr('Vorbereiteter Beispieltext. Verbinde WaniKani für persönliche Geschichten mit bis zu 10 Lernwörtern.', 'Prewritten sample. Connect WaniKani for personal stories with up to 10 target words.')}</p><ReadingQuiz english={english} questions={demoQuestions} /></article> : story ? <article><h2 lang="ja">{story.title}</h2><StorySpeech key={JSON.stringify([story.title, story.paragraphs])} english={english} text={[story.title, ...story.paragraphs].join("。\n")} /><div className="story-text" lang="ja">{story.paragraphs.map((p,i) => <p key={i}>{highlight(p)}</p>)}</div><details><summary>{story.targets.length} {tr('ausgewählte Lernwörter','selected target words')}</summary><VocabularyList key={story.id} words={story.targets} english={english} /></details>{story.questions && <SavedQuiz english={english} key={story.id} id={story.id} questions={story.questions} />}</article> : null)}
+      {!(busy || loadingWords) && (demo ? <article><StorySpeech english={english} text="山の近くで。今日はいい天気です。友だちと山の近くに行きます。小さい川があります。川の水はとてもきれいです。大きい木の下で、少し休みます。友だちは本を読みます。わたしは水を飲みます。空を見ます。白い雲がゆっくり動きます。静かで、いい一日です。またここに来たいです。" /><h2 lang="ja">山の近くで</h2><div className="story-text" lang="ja"><p>今日はいい天気です。友だちと山の近くに行きます。小さい川があります。川の水はとてもきれいです。大きい木の下で、少し休みます。</p><p>友だちは本を読みます。わたしは水を飲みます。空を見ます。白い雲がゆっくり動きます。静かで、いい一日です。またここに来たいです。</p></div><p className="demo-note">{tr('Vorbereiteter Beispieltext. Verbinde WaniKani für persönliche Geschichten mit bis zu 10 Lernwörtern.', 'Prewritten sample. Connect WaniKani for personal stories with up to 10 target words.')}</p><ReadingQuiz english={english} questions={demoQuestions} /></article> : story ? <article><StorySpeech key={JSON.stringify([story.title, story.paragraphs])} english={english} text={[story.title, ...story.paragraphs].join("。\n")} /><h2 lang="ja">{story.title}</h2><div className="story-text" lang="ja">{story.paragraphs.map((p,i) => <p key={i}>{highlight(p)}</p>)}</div><details><summary>{story.targets.length} {tr('ausgewählte Lernwörter','selected target words')}</summary><VocabularyList key={story.id} words={story.targets} english={english} /></details>{story.questions && <SavedQuiz english={english} key={story.id} id={story.id} questions={story.questions} />}</article> : null)}
       {error && <div className="reader-feedback" role="status">{tr('Das hat gerade nicht geklappt. Bitte versuche es erneut.', 'Something went wrong. Please try again.')}</div>}
     </section>
     <section className="reading-controls"><div className="source-controls">{controls}<fieldset className="theme-options" disabled={busy}><legend>{tr('Thema der Geschichte', 'Story theme')}</legend><div className="theme-grid">{storyThemes.map(t => <label key={t.id} className={`theme-option ${theme === t.id ? 'is-selected' : ''}`}><input type="radio" name="story-theme" value={t.id} checked={theme === t.id} onChange={() => setTheme(t.id)} /><span className="theme-symbol" aria-hidden="true">{{auto:'✦',everyday:'日',food:'食',travel:'旅',friends:'友',nature:'森'}[t.id]}</span><span>{english ? t.en : t.de}</span><span className="theme-check" aria-hidden="true">{theme === t.id ? '✓' : ''}</span></label>)}</div></fieldset></div><div className="generate-actions"><details className="model-picker" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>

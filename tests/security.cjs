@@ -99,3 +99,25 @@ test('recovery respects escaped quotes and braces within story strings', async (
  assert.deepEqual(result.draft.paragraphs,paragraphs)
  await assert.rejects(generateStory({prompt:'story',allowed:new Set(),targets:[],request:async()=>'{"title":"途中'}))
 })
+
+test('five-question quizzes and legacy quizzes retain dynamic answers and model metadata', () => {
+ const {parseQuestions,demoQuestions,emptyAnswers,NEW_QUIZ_QUESTION_COUNT}=require('../.security-test/quiz.js')
+ const {parseSavedStories}=require('../.security-test/savedStories.js')
+ const questions=[...demoQuestions,
+  {...demoQuestions[0],question:'だれが いますか。'},
+  {...demoQuestions[1],question:'どこに いますか。'}]
+ const paragraphs=demoQuestions.map(q=>q.evidence)
+ assert.equal(NEW_QUIZ_QUESTION_COUNT,5)
+ assert.equal(parseQuestions(questions,paragraphs).length,5)
+ assert.equal(parseQuestions([...questions.slice(0,4),questions[0]],paragraphs),undefined)
+ const old={id:'old',title:'山',created:'2026-11-01',grammar:'N5',paragraphs,targets:[],questions:demoQuestions,answers:[1,0,2]}
+ const fresh={...old,id:'new',model:'openai/gpt-4.1-mini',questions,answers:[1,0,2,1,0]}
+ const stored=JSON.parse(JSON.stringify([old,fresh]))
+ assert.deepEqual(parseSavedStories(stored),[old,fresh])
+ assert.equal(parseSavedStories(stored)[0].model,undefined)
+ const reset={...fresh,answers:emptyAnswers(fresh.questions.length)}
+ assert.deepEqual(reset.answers,[null,null,null,null,null])
+ assert.deepEqual(parseSavedStories([reset])[0].questions,questions)
+ assert.deepEqual(emptyAnswers(old.questions.length),[null,null,null])
+ assert.equal(parseSavedStories([{...fresh,questions:questions.slice(0,4)}]).length,0)
+})

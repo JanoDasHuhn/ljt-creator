@@ -119,3 +119,5 @@ body{background:linear-gradient(115deg,#eff3e5,#f8f7ef 50%,#e7eeda)}.brand-name{
   .quiz-content .quiz-question{scroll-margin-top:115px}
   .quiz-options button,.quiz-evidence summary,.quiz-reset{scroll-margin-top:125px}
 }
+
+.story-card .story-model,.saved-reader .story-model{font-size:12px;color:#526b45;margin:10px 0;line-height:1.5}
