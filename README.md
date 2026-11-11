@@ -32,7 +32,7 @@ Open the local URL printed by Vite. No `.env` file or developer-owned AI API key
 3. Load Puter and sign in to your own Puter account.
 4. Choose a vocabulary source, level, and theme, then generate a story.
 
-AI usage is charged to the user's Puter account according to its allowance and model pricing. “No developer API key” does not mean unlimited free generation. The configured model is currently `claude-sonnet-5`; account availability may vary.
+AI usage is charged to the user's Puter account according to its allowance and model pricing. “No developer API key” does not mean unlimited free generation. GPT-4.1 Mini is selected by default. Other models can be selected in the app, with approximate relative usage labels; account availability may vary.
 
 ## Development
 

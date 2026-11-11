@@ -83,3 +83,19 @@ test('small pools generate with all available targets without unnecessary repair
     assert.match(storyPrompt('N5',targets,new Set()),new RegExp(`Choose exactly ${Math.min(10,count)} compatible words from the ${count} candidates`))
   }
 })
+test('truncated quiz preserves completed story and vocabulary with one request', async () => {
+ const story={title:'休日の箱',paragraphs:['箱を動かします。','二人で休みました。'],selectedWords:['箱'],usages:[{word:'箱',surface:'箱'}]}
+ const output=JSON.stringify(story).slice(0,-1)+', "questions": [{"question":"田中さんはどんな日に'
+ let calls=0
+ const result=await generateStory({prompt:'story',allowed:new Set(),targets:[],requireQuestions:true,request:async()=>{calls++;return output}})
+ assert.equal(calls,1);assert.equal(result.draft.title,story.title)
+ assert.deepEqual(result.draft.paragraphs,story.paragraphs)
+ assert.deepEqual(result.draft.selectedWords,['箱']);assert.equal(result.draft.questions,undefined)
+})
+test('recovery respects escaped quotes and braces within story strings', async () => {
+ const paragraphs=['「a, b」の箱。"quoted" {文字} \\ 道。','終わり。']
+ const output=JSON.stringify({title:'箱',paragraphs}).slice(0,-1)+',"questions":['
+ const result=await generateStory({prompt:'story',allowed:new Set(),targets:[],request:async()=>output})
+ assert.deepEqual(result.draft.paragraphs,paragraphs)
+ await assert.rejects(generateStory({prompt:'story',allowed:new Set(),targets:[],request:async()=>'{"title":"途中'}))
+})
