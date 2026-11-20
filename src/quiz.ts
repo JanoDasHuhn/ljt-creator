@@ -1,3 +1,12 @@
+export type QuizReaction = { mistakes: number; mood: 'idle' | 'happy' | 'angry' | 'reallyangry' | 'sad' }
+export const initialQuizReaction: QuizReaction = { mistakes: 0, mood: 'idle' }
+export function quizReaction(state: QuizReaction, action: 'correct' | 'incorrect' | 'reset'): QuizReaction {
+  if (action === 'reset') return initialQuizReaction
+  if (action === 'correct') return { ...state, mood: 'happy' }
+  const mistakes = state.mistakes + 1
+  return { mistakes, mood: mistakes >= 3 ? 'sad' : mistakes === 2 ? 'reallyangry' : 'angry' }
+}
+
 export const NEW_QUIZ_QUESTION_COUNT = 5
 export function emptyAnswers(count: number): (number | null)[] { return Array.from({ length: count }, () => null) }
 export type Question = { question: string; options: string[]; correctIndex: number; evidence: string }
