@@ -84,6 +84,6 @@ See [privacy and sources](public/about.html) and the [security and rights review
 - [Puter.js](https://docs.puter.com/) provides authentication and AI access.
 - Noto Sans and Noto Sans JP are bundled under the SIL Open Font License; notices are in `public/fonts/`.
 - Kanji study-list provenance and license notes are in [src/data/README.md](src/data/README.md) and `public/licenses/`. The upstream licensing chain still needs review before public release.
-- The current AI-generated mascot was developed from a Chiikawa-inspired brief. It has no rights-holder clearance and should be independently redesigned or cleared before public distribution.
+- Mascot artwork is supplied by the project owner and stored in `public/mascot/`.
 
 No blanket open-source license is granted by this repository. Third-party materials retain their respective license terms. This private repository does not itself publish a live website.
