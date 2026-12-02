@@ -2,7 +2,7 @@
 
 **Learning Japanese Text Creator — turn your WaniKani vocabulary into Japanese reading practice.**
 
-LJT Creator is a React and TypeScript web app that generates short Japanese stories from your learning vocabulary, then checks your understanding with three multiple-choice questions. A bamboo-inspired interface and an animated mascot accompany the reading experience.
+LJT Creator is a React and TypeScript web app that generates short Japanese stories from your learning vocabulary, then checks your understanding with five multiple-choice questions. A bamboo-inspired interface and an animated mascot accompany the reading experience.
 
 > Independent, unofficial WaniKani companion. This project is a work in progress; AI-generated Japanese and quiz answers are not guaranteed to be correct.
 
@@ -11,9 +11,9 @@ LJT Creator is a React and TypeScript web app that generates short Japanese stor
 - **Personal vocabulary:** due reviews, current level, a selected level, or vocabulary with the most recorded WaniKani errors.
 - **Personalized stories:** short Japanese reading practice based on your learning vocabulary.
 - **Difficulty and themes:** JLPT-inspired N5–N1 settings, plus daily life, food, travel, friendship, nature, or a surprise theme.
-- **Reading comprehension:** three Japanese questions with three choices, mascot reactions, saved answers, and supporting passages revealed after correct answers.
+- **Reading comprehension:** five Japanese questions with three choices, mascot reactions, saved answers, and supporting passages revealed after correct answers.
 - **Read aloud:** Japanese browser speech synthesis with pause, resume, stop, and 1×, 0.75×, 0.5×, and 0.25× speed.
-- **My stories:** automatically save stories, vocabulary, quizzes, and answers in the current browser; reopen or delete them later.
+- **My stories:** automatically save stories, vocabulary, quizzes, and answers in the current browser; reopen, export, import or delete them later. Existing three-question quizzes remain supported.
 - **German and English interface**, plus a prepared demo story that needs no account.
 
 ## Run locally
@@ -74,9 +74,9 @@ See [privacy and sources](public/about.html) and the [security and rights review
 
 - Japanese fluency, coherent plots and correct quiz answers still need systematic evaluation.
 - Speech support and speed behavior differ between browsers and installed voices.
-- Same-story edits in different tabs are not conflict-merged; cross-device export/import is not implemented.
-- Stronger deployment security headers and isolation of third-party scripts remain future work.
-- Some lint warnings remain in the current prototype.
+- Same-story edits in different tabs are not conflict-merged. Use export/import to transfer your collection between origins or devices.
+- Production CSP restricts resource origins; live Puter authentication under this policy still needs verification. Third-party script isolation and HTTP-only security headers remain open.
+- See `docs/RELEASE-CHECKLIST.md` for the remaining public-release checks.
 
 ## Credits and publication status
 
@@ -84,6 +84,10 @@ See [privacy and sources](public/about.html) and the [security and rights review
 - [Puter.js](https://docs.puter.com/) provides authentication and AI access.
 - Noto Sans and Noto Sans JP are bundled under the SIL Open Font License; notices are in `public/fonts/`.
 - Kanji study-list provenance and license notes are in [src/data/README.md](src/data/README.md) and `public/licenses/`. The upstream licensing chain still needs review before public release.
-- Mascot artwork is supplied by the project owner and stored in `public/mascot/`.
+- Mascot artwork was created by Janis Wolf. All rights reserved; no permission to reuse or redistribute these images is granted. See `public/mascot/RIGHTS.txt`.
 
 No blanket open-source license is granted by this repository. Third-party materials retain their respective license terms. This private repository does not itself publish a live website.
+
+## Release preparation
+
+Owner: Janis Wolf. Checks run on pushes and pull requests. Publishing with the Pages workflow is manual until the release checklist is complete. Use `VITE_BASE_PATH=/ljt-creator/` for both build and preview. Private-repository Pages requires a supporting GitHub plan; repository visibility has not been changed.

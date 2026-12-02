@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 export default function ReadingLoader({ english, progress, active = true }: { english: boolean; progress: number; active?: boolean }) {
-  const [shown, setShown] = useState(progress)
+  const [animated, setShown] = useState(progress)
+  const shown = active ? Math.max(progress, animated) : progress
   useEffect(() => {
-    if (!active) { setShown(progress); return }
-    setShown(previous => Math.max(previous, progress))
-    if (progress >= 100) return
+    if (!active || progress >= 100) return
     const ceiling = 94
-    const timer = window.setInterval(() => setShown(previous => Math.max(previous, Math.min(ceiling, previous + .3))), 600)
+    const timer = window.setInterval(() => setShown(previous => Math.max(previous, Math.min(ceiling, Math.max(progress, previous) + .3))), 600)
     return () => clearInterval(timer)
   }, [progress, active])
   return <div className={`reading-loader mascot-scene ${active ? 'is-running' : 'is-idle'}`} role="status" aria-live="polite">

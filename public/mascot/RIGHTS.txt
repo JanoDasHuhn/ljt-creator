@@ -1,0 +1,6 @@
+Copyright © 2026 Janis Wolf. All rights reserved.
+
+The mascot artwork in this directory (idle.png, running.png, angry.png,
+happy.png, reallyangry.png and sad.png) was created by Janis Wolf.
+No license to copy, modify, redistribute or use this artwork in other
+projects is granted. Obtain the copyright holder's permission for reuse.
