@@ -2,7 +2,7 @@
 
 **Learning Japanese Text Creator — turn your WaniKani vocabulary into Japanese reading practice.**
 
-LJT Creator is a React and TypeScript web app that generates short Japanese stories from your learning vocabulary, then checks your understanding with five multiple-choice questions. A bamboo-inspired interface and an animated mascot accompany the reading experience.
+LJT Creator is a React and TypeScript web app that generates short Japanese stories from your learning vocabulary, then checks your understanding with five multiple-choice questions. A warm cream-and-cocoa interface and an animated mascot accompany the reading experience.
 
 > Independent, unofficial WaniKani companion. This project is a work in progress; AI-generated Japanese and quiz answers are not guaranteed to be correct.
 
