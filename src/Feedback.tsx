@@ -1,7 +1,0 @@
-import { useState } from 'react'
-export default function Feedback({ english }: { english: boolean }) {
-  const [message, setMessage] = useState('')
-  const [copied, setCopied] = useState(false)
-  const tr = (de: string, en: string) => english ? en : de
-  return <details className="feedback-panel"><summary>{tr('Problem melden / Feedback', 'Report a problem / feedback')}</summary><p>{tr('Beschreibe kurz, was passiert ist und was du erwartet hast. Teile den Bericht mit Janis Wolf. Es werden keine Daten automatisch versendet. Bitte keine Tokens oder Zugangsdaten einfügen.', 'Describe what happened and what you expected. Share the report with Janis Wolf. Nothing is sent automatically. Please do not include tokens or credentials.')}</p><textarea aria-label={tr('Dein Feedback', 'Your feedback')} maxLength={4000} value={message} onChange={e => {setMessage(e.target.value);setCopied(false)}}/><button className="library-back" disabled={!message.trim()} onClick={async () => { try { await navigator.clipboard.writeText(`LJT Creator feedback\n\n${message}`); setCopied(true) } catch { setCopied(false) } }}>{tr('Bericht kopieren', 'Copy report')}</button><p role="status">{copied ? tr('Kopiert. Du kannst den Bericht jetzt weitergeben.', 'Copied. You can now share the report.') : tr('Du kannst den Text auch markieren und selbst kopieren.', 'You can also select and copy the text yourself.')}</p></details>
-}
