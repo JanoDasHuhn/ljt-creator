@@ -137,3 +137,5 @@ body{background:linear-gradient(115deg,#f3ece5,#f8f7ef 50%,#eee3da)}.brand-name{
 
 /* Supplied PNGs have baked-in white backgrounds; blend white into the light UI. */
 .runner-position,.quiz-mascot{mix-blend-mode:multiply}
+
+.story-speech button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.speech-icon{width:16px;height:16px;flex-shrink:0}
