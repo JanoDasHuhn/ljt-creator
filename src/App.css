@@ -128,3 +128,12 @@ body{background:linear-gradient(115deg,#f3ece5,#f8f7ef 50%,#eee3da)}.brand-name{
 @media(prefers-reduced-motion:reduce){.loading-mascot,.quiz-mascot.happy,.quiz-mascot.angry,.quiz-mascot.reallyangry{animation:none}}
 .welcome-intro{padding:32px 0 24px;max-width:720px}.welcome-intro h1{font-size:clamp(26px,4vw,38px);line-height:1.25;color:#50382d}.welcome-intro p{margin:14px 0 20px;line-height:1.8;color:#685545}.welcome-intro>div,.backup-actions{display:flex;flex-wrap:wrap;gap:12px}.demo-anchor{scroll-margin-top:16px}.library-backup{padding:18px;border:1px solid #dfcdbb;border-radius:14px;background:#f8f3ef;margin:20px 0}.library-backup p{font-size:13px;line-height:1.7;margin-top:12px}.quiz-unavailable{margin:24px 0;font-size:14px;color:#786457}.reader-feedback button{margin-top:12px}.reading-controls>.demo-note{flex-basis:100%;line-height:1.7}.account-panel>summary{cursor:pointer}
 @media(max-width:600px){.welcome-intro>div>*{flex:1 1 180px}.library-tabs{flex-wrap:wrap}.quiz-layout .quiz-intro{max-height:110px}.story-speech{flex-wrap:wrap}.story-speech small{flex-basis:100%}}
+
+/* Flat controls, including interaction states. */
+.app-shell button,.app-shell button:hover,.app-shell button:active,.app-shell select,.app-shell .theme-option,.app-shell .wk-level-picker,.app-shell .wk-level-symbol,.app-shell .brand-icon{box-shadow:none;transform:none}
+/* Keep native mobile auto-darkening from treating transparent artwork as dark UI. */
+:root{color-scheme:only light}
+.idle-mascot,.loading-mascot,.quiz-mascot img{background:transparent;color-scheme:only light}
+
+/* Supplied PNGs have baked-in white backgrounds; blend white into the light UI. */
+.runner-position,.quiz-mascot{mix-blend-mode:multiply}
